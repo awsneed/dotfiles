@@ -5,6 +5,8 @@ filetype plugin indent on  " Load plugins according to detected filetype.
 set autoindent             " Indent according to previous line, if no plugin
 set copyindent
 set preserveindent
+"set cindent
+set cinoptions=:0,l1,N-s,+0,(0,u0    " TODO: List out what these do
 "set expandtab              " Use spaces instead of tabs.
 set noexpandtab            " Use tabs.
 set tabstop     =8         " Tab key indents by 8 spaces.
@@ -97,12 +99,18 @@ if has("gui_running")
 endif
 
 set textwidth=80           " Auto-format to 80 columns
+set cc=+1                  " Default highlight the column after textwidth
 
-" Custom file type options
-" Keeping all the spacing-only sets up here
+" Custom file type detections and specific settings
+" ReShade
+autocmd BufRead  */shaders/*.{fx,fxh} setlocal filetype=hlsl
+" Quadlet unit files
+autocmd BufRead  {{/{run,etc,usr/share},$XDG_RUNTIME_DIR,$XDG_CONFIG_HOME}/containers/systemd,/var/tmp}/*.{build,container,image,kube,network,pod,volume}
+	\ setlocal filetype=systemd
+" Type-specific settings
 autocmd FileType text                  setlocal ts=8 sts=8 sw=8 textwidth=72
-autocmd FileType tmux                  setlocal ts=4 sts=4 sw=4 textwidth=0
-autocmd FileType fstab                 setlocal ts=8 sts=8 sw=8 textwidth=0
+autocmd FileType tmux                  setlocal ts=4 sts=4 sw=4 textwidth=0 cc=81
+autocmd FileType fstab                 setlocal ts=8 sts=8 sw=8 textwidth=0 cc=81
 autocmd FileType html                  setlocal ts=2 sts=2 sw=2 textwidth=80
 autocmd FileType typescript,javascript setlocal ts=2 sts=2 sw=2 textwidth=80
 autocmd FileType xml                   setlocal ts=2 sts=2 sw=2 textwidth=80
@@ -112,8 +120,8 @@ autocmd FileType cpp                   setlocal ts=4 sts=4 sw=4 textwidth=80
 autocmd FileType c                     setlocal ts=8 sts=8 sw=8 textwidth=80
 autocmd FileType rust                  setlocal ts=4 sts=4 sw=4 textwidth=100
 autocmd FileType ps1,psd,powershell    setlocal ts=4 sts=4 sw=4 textwidth=115
-
-set cc=+1                  " Highlight the column after textwidth
+autocmd FileType hlsl                  setlocal ts=8 sts=8 sw=8 textwidth=0 cc=81
+autocmd FileType systemd               setlocal ts=8 sts=8 sw=8 textwidth=0 cc=81
 
 if get(terminalprops(), 'rgb', 'n') == 'y'
 	set termguicolors
